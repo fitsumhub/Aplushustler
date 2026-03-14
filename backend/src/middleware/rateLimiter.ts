@@ -1,0 +1,23 @@
+import rateLimit from 'express-rate-limit';
+
+export const loginLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 3, // Limit each IP to 3 login requests per `window`
+  message: {
+    message: 'Too many login attempts from this IP, please try again after 10 minutes',
+    success: false
+  },
+  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
+  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+});
+
+export const apiLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 100, // Limit each IP to 100 requests per minute
+  message: {
+    message: 'Too many requests from this IP, please try again in a minute',
+    success: false
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
